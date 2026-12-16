@@ -13,6 +13,24 @@ The pattern addresses two requirements:
 
 Typical candidates include an application-wide in-memory registry, a shared configuration object, or a coordinator that genuinely must have one instance in the application scope. A Singleton is not automatically the right choice for every shared service.
 
+## The idea in one picture
+
+A building has one fuse box. Any room can reach it, but nobody installs a second one.
+
+```mermaid
+classDiagram
+    class Singleton {
+        -instance Singleton
+        -Singleton()
+        +getInstance() Singleton
+        +doWork()
+    }
+    class ClientA
+    class ClientB
+    ClientA --> Singleton : getInstance()
+    ClientB --> Singleton : getInstance()
+```
+
 ## 2. The problem it solves
 
 Imagine several parts of an application need access to the same in-memory configuration:

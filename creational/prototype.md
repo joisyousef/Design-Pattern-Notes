@@ -27,6 +27,30 @@ CustomerProfile anotherProfile = prototype.copy();
 
 The copy starts with the prototype's configuration, but it must have independent mutable state where independence is required.
 
+## The idea in one picture
+
+A photocopier does not care what is on the page. It produces another one just like it.
+
+```mermaid
+classDiagram
+    class Shape {
+        <<interface>>
+        +clone() Shape
+        +draw()
+    }
+    class Circle {
+        -radius int
+        -style Style
+        +clone() Shape
+    }
+    class Rectangle {
+        +clone() Shape
+    }
+    Shape <|.. Circle
+    Shape <|.. Rectangle
+    Circle ..> Circle : returns a copy
+```
+
 ## 2. Structure and participants
 
 | Participant | Responsibility |

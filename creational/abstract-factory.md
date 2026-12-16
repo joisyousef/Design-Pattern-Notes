@@ -16,6 +16,37 @@ The application should not accidentally display a Windows button alongside a mac
 
 If the application constructs each concrete class directly, platform-specific choices spread through the code. Abstract Factory moves those choices into dedicated factory implementations.
 
+## The idea in one picture
+
+You do not order a chair, a table, and a lamp separately and hope they match. You pick one furniture line, and it supplies all three in the same style.
+
+```mermaid
+classDiagram
+    class UIFactory {
+        <<interface>>
+        +createButton() Button
+        +createCheckbox() Checkbox
+    }
+    class MacFactory {
+        +createButton() Button
+        +createCheckbox() Checkbox
+    }
+    class WinFactory {
+        +createButton() Button
+        +createCheckbox() Checkbox
+    }
+    class Button {
+        <<interface>>
+    }
+    class Checkbox {
+        <<interface>>
+    }
+    UIFactory <|.. MacFactory
+    UIFactory <|.. WinFactory
+    MacFactory ..> Button : creates MacButton
+    MacFactory ..> Checkbox : creates MacCheckbox
+```
+
 ## 2. Definition
 
 **Abstract Factory is a creational design pattern that provides an interface for creating families of related or dependent products without specifying their concrete classes.**

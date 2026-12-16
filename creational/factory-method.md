@@ -24,6 +24,31 @@ if (type.equals("TRUCK")) {
 
 As more transport types are added, these conditionals spread and become difficult to maintain.
 
+## The idea in one picture
+
+A delivery company plans routes the same way for every shipment. Road, sea, and air branches each supply their own vehicle. Head office writes the plan once and never names a truck.
+
+```mermaid
+classDiagram
+    class Logistics {
+        +planDelivery()
+        +createTransport()* Transport
+    }
+    class RoadLogistics {
+        +createTransport() Transport
+    }
+    class SeaLogistics {
+        +createTransport() Transport
+    }
+    class Transport {
+        <<interface>>
+        +deliver()
+    }
+    Logistics <|-- RoadLogistics
+    Logistics <|-- SeaLogistics
+    Logistics ..> Transport : creates
+```
+
 ## 2. Definition
 
 **Factory Method is a creational design pattern that defines a method for creating a product, but lets subclasses decide which concrete product to return.**

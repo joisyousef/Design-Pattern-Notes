@@ -27,6 +27,27 @@ Questions immediately arise:
 
 One workaround is to create many overloaded constructors. This can lead to the **telescoping constructor anti-pattern**: a growing chain of constructors with different combinations of parameters.
 
+## The idea in one picture
+
+You do not hand a sandwich shop nine ingredients in a fixed order. You say what you want, one item at a time, and take the finished sandwich at the end.
+
+```mermaid
+classDiagram
+    class HttpRequestBuilder {
+        -url String
+        -method String
+        -timeoutSeconds int
+        +method(String) HttpRequestBuilder
+        +header(String, String) HttpRequestBuilder
+        +timeout(int) HttpRequestBuilder
+        +build() HttpRequest
+    }
+    class HttpRequest {
+        <<immutable>>
+    }
+    HttpRequestBuilder ..> HttpRequest : build()
+```
+
 ## 2. Definition
 
 **Builder is a creational design pattern that separates the construction of a complex object from its representation, allowing the object to be built step by step.**
